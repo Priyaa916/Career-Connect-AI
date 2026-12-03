@@ -18,3 +18,4 @@ google-genai>=1.0.0
 edge-tts>=7.0.0
 twilio>=9.3.0
 locust>=2.31.0
+psycopg[binary]>=3.2.9
