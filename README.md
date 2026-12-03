@@ -123,3 +123,5 @@ npm run dev
 | **Twilio Voice** | `GET /api/v1/twilio/health`, `POST /api/v1/twilio/outbound/call`, `POST /api/v1/twilio/outbound/twiml/{call_id}`, `POST /api/v1/twilio/inbound`, `POST /api/v1/twilio/turn/{call_id}`, `POST /api/v1/twilio/silence/{call_id}`, `POST /api/v1/twilio/status`, `GET /api/v1/twilio/calls`, `WS /api/v1/twilio/media-stream/{call_id}` |
 | **Call History** | `GET /api/v1/calls`, `GET /api/v1/calls/summary`, `GET /api/v1/calls/{call_id}`, `GET /api/v1/calls/{call_id}/transcript`, `GET /api/v1/calls/{call_id}/retries` |
 | **Outbound Campaigns** | `GET /api/v1/campaigns/worker-health`, `POST /api/v1/campaigns/preview-eligible`, `POST /api/v1/campaigns`, `POST /api/v1/campaigns/upload-csv`, `GET /api/v1/campaigns`, `GET /api/v1/campaigns/{campaign_id}`, `GET /api/v1/campaigns/{campaign_id}/stats`, `GET /api/v1/campaigns/{campaign_id}/retries`, `POST /api/v1/campaigns/{campaign_id}/{start,pause,resume,cancel}` |
+#   C a r e e r - C o n n e c t - A I  
+ 
