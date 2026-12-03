@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="CareerConnect AI System Architecture Diagram">
+  <defs>
+    <style>
+      .title { font: 700 24px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px "Segoe UI", Inter, Arial, sans-serif; fill: #475569; }
+      .box-title { font: 700 15px "Segoe UI", Inter, Arial, sans-serif; fill: #0f172a; }
+      .box-sub { font: 600 12px "Segoe UI", Inter, Arial, sans-serif; fill: #334155; }
+      .box-item { font: 400 12px "Segoe UI", Inter, Arial, sans-serif; fill: #334155; }
+      .badge { font: 700 11px "Segoe UI", Inter, Arial, sans-serif; fill: #ffffff; }
+      .flow-label { font: 600 11px "Segoe UI", Inter, Arial, sans-serif; fill: #1e293b; }
+      .group-title { font: 700 12px "Segoe UI", Inter, Arial, sans-serif; fill: #475569; letter-spacing: 0.6px; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="760" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <text x="40" y="44" class="title">CareerConnect AI — System Architecture</text>
+  <text x="40" y="66" class="subtitle">Bilingual (EN / HI / Hinglish) Voice &amp; Placement Orchestration Platform</text>
+
+  <!-- Legend -->
+  <rect x="760" y="24" width="400" height="44" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+  <line x1="776" y1="46" x2="804" y2="46" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="812" y="50" class="flow-label">REST / Admin</text>
+  <line x1="896" y1="46" x2="924" y2="46" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow-emerald)"/>
+  <text x="932" y="50" class="flow-label">Voice / TwiML</text>
+  <line x1="1024" y1="46" x2="1052" y2="46" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+  <text x="1060" y="50" class="flow-label">AI &amp; Speech</text>
+
+  <!-- LEFT: Clients & Telephony -->
+  <text x="40" y="108" class="group-title">CLIENT &amp; TELEPHONY LAYER</text>
+
+  <!-- React Admin Dashboard -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="122" width="290" height="205" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="40" y="122" width="290" height="38" rx="12" fill="#eff6ff"/>
+    <rect x="40" y="148" width="290" height="12" fill="#eff6ff"/>
+    <text x="58" y="146" class="box-title">React Admin Dashboard</text>
+    <rect x="242" y="130" width="74" height="20" rx="10" fill="#2563eb"/>
+    <text x="279" y="144" text-anchor="middle" class="badge">VERCEL</text>
+    <text x="58" y="182" class="box-sub">React 19 + Vite + Tailwind + Recharts</text>
+    <text x="58" y="206" class="box-item">• Overview KPIs &amp; Call Analytics</text>
+    <text x="58" y="226" class="box-item">• Students &amp; Placement Drives CRUD</text>
+    <text x="58" y="246" class="box-item">• Outbound Campaign Launcher &amp; Retries</text>
+    <text x="58" y="266" class="box-item">• Call History, Transcripts &amp; Latency Logs</text>
+    <text x="58" y="286" class="box-item">• Bilingual Voice &amp; Chat Assistant Console</text>
+    <text x="58" y="310" class="box-sub" fill="#1d4ed8">Auth: Optional X-Admin-API-Key Header</text>
+  </g>
+
+  <!-- Student / PSTN & Twilio Programmable Voice -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="388" width="290" height="245" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+    <rect x="40" y="388" width="290" height="38" rx="12" fill="#ecfdf5"/>
+    <rect x="40" y="414" width="290" height="12" fill="#ecfdf5"/>
+    <text x="58" y="412" class="box-title">Twilio Programmable Voice</text>
+    <rect x="246" y="396" width="70" height="20" rx="10" fill="#059669"/>
+    <text x="281" y="410" text-anchor="middle" class="badge">PSTN</text>
+    <text x="58" y="446" class="box-sub">Inbound &amp; Outbound Phone Calls</text>
+    <text x="58" y="470" class="box-item">• Inbound PSTN -&gt; /api/v1/twilio/inbound</text>
+    <text x="58" y="490" class="box-item">• TwiML &lt;Gather&gt; Speech + DTMF Capture</text>
+    <text x="58" y="510" class="box-item">• &lt;Play&gt; Cached WAV / &lt;Say&gt; Polly Fallback</text>
+    <text x="58" y="530" class="box-item">• /twilio/status Call Lifecycle Callbacks</text>
+    <text x="58" y="550" class="box-item">• X-Twilio-Signature (HMAC-SHA1 Guard)</text>
+    <rect x="58" y="572" width="254" height="44" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="185" y="592" text-anchor="middle" class="box-sub">Students on Mobile / Landline</text>
+    <text x="185" y="608" text-anchor="middle" class="box-item">English, Hindi &amp; Hinglish Voice Calls</text>
+  </g>
+
+  <!-- CENTER: FastAPI Backend -->
+  <text x="415" y="108" class="group-title">APPLICATION &amp; ORCHESTRATION CORE</text>
+
+  <g filter="url(#shadow)">
+    <rect x="415" y="122" width="365" height="511" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <rect x="415" y="122" width="365" height="44" rx="14" fill="#0f172a"/>
+    <rect x="415" y="152" width="365" height="14" fill="#0f172a"/>
+    <text x="435" y="149" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">FastAPI Backend Orchestrator</text>
+    <rect x="692" y="133" width="72" height="20" rx="10" fill="#38bdf8"/>
+    <text x="728" y="147" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">RENDER</text>
+
+    <!-- Sub-module 1: API & Security Layer -->
+    <rect x="435" y="182" width="325" height="78" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="450" y="203" class="box-title">REST API &amp; Guardrails (/api/v1)</text>
+    <text x="450" y="223" class="box-item">• Students, Placements, FAQs, Mock Interviews</text>
+    <text x="450" y="241" class="box-item">• Twilio Webhooks, Audio Cache, Rate Limiter</text>
+
+    <!-- Sub-module 2: Voice Call Session & Conversation Memory -->
+    <rect x="435" y="274" width="325" height="106" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+    <text x="450" y="295" class="box-title">CallSessionService &amp; Dialogue State</text>
+    <text x="450" y="315" class="box-item">• Caller Verification by Registered Phone</text>
+    <text x="450" y="333" class="box-item">• Intent Routing (Eligibility, Guidance, FAQ)</text>
+    <text x="450" y="351" class="box-item">• Multi-turn Memory &amp; Language Tracking</text>
+    <text x="450" y="369" class="box-item">• Silence Recovery &amp; DB-Grounded Prompts</text>
+
+    <!-- Sub-module 3: Career Guidance & Interview Engine -->
+    <rect x="435" y="394" width="325" height="96" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="450" y="415" class="box-title">CareerGuidance &amp; Interview Engine</text>
+    <text x="450" y="435" class="box-item">• Retrieves Verified Drives &amp; Eligibility from DB</text>
+    <text x="450" y="453" class="box-item">• Roadmaps (Java, Python, Full Stack, AI/ML)</text>
+    <text x="450" y="471" class="box-item">• Rule-Based Fallback if Gemini Is Unavailable</text>
+
+    <!-- Sub-module 4: Outbound Campaign Worker Pool -->
+    <rect x="435" y="504" width="325" height="114" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="450" y="525" class="box-title">CampaignManager &amp; Async Worker Pool</text>
+    <text x="450" y="545" class="box-item">• Consent Check &amp; Deduplication Guard</text>
+    <text x="450" y="563" class="box-item">• Semaphore Concurrency + Token Bucket RPM</text>
+    <text x="450" y="581" class="box-item">• Exponential Backoff Retries (Transient Errors)</text>
+    <text x="450" y="599" class="box-item">• Per-Call STT / LLM / TTS Latency Telemetry</text>
+  </g>
+
+  <!-- RIGHT TOP: AI & Speech Services -->
+  <text x="865" y="108" class="group-title">EXTERNAL AI &amp; SPEECH APIS</text>
+
+  <!-- Google Gemini API -->
+  <g filter="url(#shadow)">
+    <rect x="865" y="122" width="295" height="165" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+    <rect x="865" y="122" width="295" height="38" rx="12" fill="#f5f3ff"/>
+    <rect x="865" y="148" width="295" height="12" fill="#f5f3ff"/>
+    <text x="883" y="146" class="box-title">Google Gemini API</text>
+    <rect x="1062" y="130" width="84" height="20" rx="10" fill="#7c3aed"/>
+    <text x="1104" y="144" text-anchor="middle" class="badge">LLM ENGINE</text>
+    <text x="883" y="182" class="box-sub">Official google-genai SDK (gemini-2.5-flash)</text>
+    <text x="883" y="206" class="box-item">• Interactive Career &amp; Placement Reasoning</text>
+    <text x="883" y="226" class="box-item">• Structured Mock Interview Questions &amp; Scoring</text>
+    <text x="883" y="246" class="box-item">• Language-Matched Output (EN / HI / Hinglish)</text>
+    <text x="883" y="266" class="box-item">• Timeout, Rate-Limit &amp; Error Resilience</text>
+  </g>
+
+  <!-- Sarvam AI STT/TTS -->
+  <g filter="url(#shadow)">
+    <rect x="865" y="308" width="295" height="170" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+    <rect x="865" y="308" width="295" height="38" rx="12" fill="#f5f3ff"/>
+    <rect x="865" y="334" width="295" height="12" fill="#f5f3ff"/>
+    <text x="883" y="332" class="box-title">Sarvam AI (STT / TTS)</text>
+    <rect x="1064" y="316" width="82" height="20" rx="10" fill="#7c3aed"/>
+    <text x="1105" y="330" text-anchor="middle" class="badge">SPEECH</text>
+    <text x="883" y="368" class="box-sub">Indic Bilingual Speech Pipeline</text>
+    <text x="883" y="392" class="box-item">• STT: Audio -&gt; EN / HI / Hinglish Transcript</text>
+    <text x="883" y="412" class="box-item">• TTS: Text -&gt; Natural WAV Audio Response</text>
+    <text x="883" y="432" class="box-item">• Codec Helpers: 8 kHz mu-law &lt;-&gt; PCM WAV</text>
+    <text x="883" y="452" class="box-item">• Fallback: edge-tts / Twilio Polly Voices</text>
+  </g>
+
+  <!-- RIGHT BOTTOM: Database -->
+  <text x="865" y="502" class="group-title">PERSISTENT STORAGE LAYER</text>
+
+  <g filter="url(#shadow)">
+    <rect x="865" y="514" width="295" height="196" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <rect x="865" y="514" width="295" height="38" rx="12" fill="#fffbeb"/>
+    <rect x="865" y="540" width="295" height="12" fill="#fffbeb"/>
+    <text x="883" y="538" class="box-title">PostgreSQL Database</text>
+    <rect x="1056" y="522" width="90" height="20" rx="10" fill="#d97706"/>
+    <text x="1101" y="536" text-anchor="middle" class="badge">SQL / ACID</text>
+    <text x="883" y="572" class="box-sub">SQLAlchemy ORM (SQLite in Local Dev)</text>
+    <text x="883" y="596" class="box-item">• students (32 seeded, consent, CGPA, skills)</text>
+    <text x="883" y="616" class="box-item">• placement_drives (12 drives, eligibility)</text>
+    <text x="883" y="636" class="box-item">• call_logs (SIDs, transcripts, latencies)</text>
+    <text x="883" y="656" class="box-item">• campaigns &amp; campaign_recipients</text>
+    <text x="883" y="676" class="box-item">• mock_interviews &amp; unique dedup indexes</text>
+  </g>
+
+  <!-- BOTTOM HORIZONTAL SCALING NOTE -->
+  <rect x="40" y="656" width="740" height="54" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="58" y="679" class="box-title" fill="#334155">Production Scaling Extension (Target Architecture)</text>
+  <text x="58" y="698" class="box-item" fill="#475569">Multiple Stateless FastAPI Replicas + Redis Shared Session/Rate-Limit Store + Dedicated Worker Service + PgBouncer Connection Pool</text>
+
+  <!-- CONNECTOR ARROWS -->
+  <!-- React <-> FastAPI -->
+  <line x1="330" y1="214" x2="412" y2="214" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+  <text x="371" y="204" text-anchor="middle" class="flow-label">HTTPS JSON</text>
+
+  <!-- Twilio <-> FastAPI -->
+  <line x1="330" y1="490" x2="412" y2="490" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-emerald)" marker-start="url(#arrow-emerald)"/>
+  <text x="371" y="478" text-anchor="middle" class="flow-label">TwiML /</text>
+  <text x="371" y="510" text-anchor="middle" class="flow-label">Webhooks</text>
+
+  <!-- FastAPI <-> Gemini -->
+  <path d="M 780 230 L 822 230 L 822 204 L 862 204" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-purple)" marker-start="url(#arrow-purple)"/>
+  <text x="822" y="194" text-anchor="middle" class="flow-label">Prompts</text>
+
+  <!-- FastAPI <-> Sarvam AI -->
+  <path d="M 780 356 L 822 356 L 822 392 L 862 392" fill="none" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-purple)" marker-start="url(#arrow-purple)"/>
+  <text x="822" y="346" text-anchor="middle" class="flow-label">Audio</text>
+
+  <!-- FastAPI <-> PostgreSQL -->
+  <path d="M 780 568 L 822 568 L 822 610 L 862 610" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+  <text x="822" y="558" text-anchor="middle" class="flow-label">SQL / ORM</text>
+</svg>

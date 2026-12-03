@@ -4,7 +4,7 @@ import asyncio
 import base64
 import threading
 import time
-from datetime import date
+from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -420,7 +420,7 @@ def test_call_history_search_pagination_admin_auth_and_turn_fallback(tmp_path: P
         )
 
         # Search, filter by date/type/status, transcript, retries, summary
-        today_str = date.today().isoformat()
+        today_str = datetime.now(timezone.utc).date().isoformat()
         hist = client.get(
             "/api/v1/calls",
             params={

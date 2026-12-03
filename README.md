@@ -235,7 +235,7 @@ Frontend dashboard:
 
 ## 🧪 Testing
 
-The backend includes automated tests covering the major application components.
+The backend includes automated tests covering the major application components (with external Twilio, Sarvam AI, and Gemini calls simulated against local mocks so no real PSTN charges occur).
 
 Run the tests:
 
@@ -245,9 +245,13 @@ cd backend
 pytest -v
 ```
 
-The project currently includes **30 automated backend tests**.
+The project currently includes **37 automated backend tests**, including dedicated simulated telephony tests in `backend/tests/test_submission_telephony.py`.
 
-Load testing is available through the Locust suite in `load_testing/`.
+Load testing is available through:
+- **Locust API suite:** `locust -f load_testing/inbound_load_test.py --headless -u 25 -r 5 -t 15s --host http://127.0.0.1:8000`
+- **3 Simultaneous Call Workflows (Python async):** `backend/.venv/Scripts/python.exe load_testing/three_call_workflows_load_test.py --waves 5`
+
+Continuous Integration is configured in [.github/workflows/ci.yml](.github/workflows/ci.yml) (backend `pytest` + frontend `npm run lint` and `npm run build`).
 
 ---
 
@@ -255,14 +259,18 @@ Load testing is available through the Locust suite in `load_testing/`.
 
 Detailed technical documentation is available in the `docs/` directory:
 
-- Architecture Overview
-- Database Schema
-- Voice Pipeline
-- Outbound Campaign Workflow
-- Failure Handling and Recovery
-- Deployment and Testing
-- Load Testing Report
-- Scalability
+- [Submission Technical Report (<= 6 pages)](docs/technical_report.md)
+- [System Architecture Diagram (SVG)](docs/architecture_diagram.svg)
+- [Architecture Overview](docs/architecture.md)
+- [Database Schema](docs/database_schema.md)
+- [Voice Pipeline](docs/voice_pipeline.md)
+- [Outbound Campaign Workflow](docs/campaign_workflow.md)
+- [Failure Handling and Recovery](docs/failure_handling.md)
+- [Deployment and Testing](docs/deployment_and_testing.md)
+- [Locust Load Testing Report](docs/load_test_report.md)
+- [3-Call Concurrent Workflows Load Test Report](docs/three_call_load_test_report.md)
+- [Mock Call Transcripts (Simulated Evidence)](docs/mock_call_transcripts.md)
+- [Scalability](docs/scaling.md)
 
 ---
 
