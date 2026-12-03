@@ -1,127 +1,288 @@
-# CareerConnect AI – Bilingual AI Placement & Career Assistant
+# CareerConnect AI
+### Your AI-Powered Bilingual Career & Placement Assistant
 
-CareerConnect AI is an AI-powered placement guidance, mock interview, and voice-calling assistant for engineering students, built incrementally with **FastAPI**, **SQLAlchemy + SQLite**, and **Google Gemini API**.
+CareerConnect AI is an AI-powered career guidance and campus placement assistance platform designed for engineering students. It combines a conversational AI voice assistant, personalized career roadmaps, mock interviews, placement eligibility matching, and automated placement notifications in one platform.
 
-> **Demonstration Data Notice:** All seeded student records (`data/students.csv`) and campus placement drives (`data/placements.json`) are strictly **fictional demonstration data** using fictional/test contact details.
-
----
-
-## Implemented Phases
-
-- **Phase 1 (Complete):** Project architecture, SQLite database & ORM models, 32 fictional students + 12 fictional placement drives, Student & Placement CRUD APIs, CSV import, and eligibility matching.
-- **Phase 2 (Complete):**
-  - **Google Gemini Integration** (`google-genai` SDK) with environment-based configuration, timeouts, retries, rate-limit handling, and safe fallback when unconfigured or unavailable.
-  - **Career Guidance Engine** with personalized roadmaps (Java, Python, Full Stack, AI/ML, Data Analytics, Software Development), project recommendations, and strict database placement grounding.
-  - **FAQ Retrieval** over placement registration, eligibility criteria, interview preparation, assessment schedules, resume submission, and placement policies.
-  - **AI Mock Interview Engine** with one-question-at-a-time flow, 3-axis scoring (technical knowledge, communication, answer quality), feedback, final summary, and improvement suggestions.
-  - **Per-Session Conversation Memory** isolated per session ID with automatic cleanup when sessions end.
-- **Phase 3 (Complete):**
-  - **Sarvam AI Integration** (`saaras:v4` STT & `bulbul:v3` TTS) with `SARVAM_API_KEY` stored securely in backend `.env`, retries, timeouts, and error sanitization.
-  - **Bilingual Speech Pipeline:** `Audio → Sarvam STT → Language Detection (English/Hindi/Hinglish) → Gemini Career Guidance + FAQ/Placement DB + Session Memory → Sarvam TTS → Playable WAV + Text Fallback`.
-  - **Voice APIs:** `/api/v1/voice/stt`, `/api/v1/voice/tts`, `/api/v1/voice/converse`, `/api/v1/voice/audio/{audio_id}`, and `/api/v1/voice/health` (documented in [docs/voice_pipeline.md](docs/voice_pipeline.md)).
-- **Phase 4 (Complete):**
-  - **Twilio Programmable Voice** (`twilio` SDK) with `X-Twilio-Signature` webhook validation, `CallLog` persistence, and `PUBLIC_BASE_URL` support for `ngrok` / Render.
-  - **Inbound Calling:** Caller lookup by phone number, identity verification before disclosing private student records, general career guidance for unknown callers, silence & callback handling, and voice mock interviews.
-  - **Outbound Calling:** Consent-checked (`call_consent=true`) personalized placement notifications with live two-way `<Gather>` Q&A and status callbacks (`/api/v1/twilio/status`).
-  - **Real-Time Audio Integration:** Connects Sarvam AI TTS (`<Play>` WAV URL with `<Say>` fallback), Sarvam STT (`RecordingUrl` & Media Streams WebSocket), and Gemini Career Guidance.
-- **Phase 5 (Complete):**
-  - **Call History & Traceability:** Full call logging (STT/Gemini/TTS/total latency, stage timestamps, transcripts, outcomes, retries) with searchable, paginated `/api/v1/calls` APIs.
-  - **Outbound Campaign Engine:** Drive-based & CSV campaign creation, eligibility + consent preview, `idempotency_key` + DB `UNIQUE (campaign_id, student_id)` deduplication, start/pause/resume/cancel lifecycle, and retry history tracking.
-  - **Concurrent Worker Pool & Failure Recovery:** Async worker pool (`OUTBOUND_MAX_CONCURRENCY=5` configurable), sliding-window rate limiter, exponential-backoff retry queue, optional `ADMIN_API_KEY` protection, and bilingual fallbacks ([docs/campaign_workflow.md](docs/campaign_workflow.md), [docs/failure_handling.md](docs/failure_handling.md), [docs/database_schema.md](docs/database_schema.md)).
-- **Phase 6 (Complete):**
-  - **React + Vite Admin Dashboard** (`frontend/`): Overview KPIs, Voice Assistant (browser American English `en-US` + Sarvam Hindi/Hinglish playback), Student Management (with individual outbound call trigger & eligibility check), Placement Drives, Outbound Campaigns (scheduling, CSV upload, eligibility preview, live stats & retries), Call Logs (filters, transcript bubbles, latency breakdown), Mock Interviews, Analytics (Recharts), and System Health.
-- **Phase 7 (Complete):**
-  - **Load Testing:** Locust load-test suite in [load_testing/inbound_load_test.py](load_testing/inbound_load_test.py) + observed benchmark report in [docs/load_test_report.md](docs/load_test_report.md).
-  - **Scalability & Deployment:** Render Blueprint ([render.yaml](render.yaml)), [backend/Dockerfile](backend/Dockerfile), optional Redis + Celery worker ([backend/app/workers/celery_app.py](backend/app/workers/celery_app.py)), [docs/architecture.md](docs/architecture.md), [docs/scaling.md](docs/scaling.md), and [docs/deployment_and_testing.md](docs/deployment_and_testing.md).
+The system supports English, Hindi, and Hinglish interactions, helping students access career and placement information through both text and voice.
 
 ---
 
-## Quick Setup (Windows PowerShell)
+## ✨ Key Features
 
-### 1. Configure Environment Variables
+### 🎙️ AI Voice Assistant
+- Bilingual voice interactions in English, Hindi, and Hinglish.
+- Speech-to-text using Sarvam AI.
+- AI-powered conversational responses using Google Gemini.
+- Text-to-speech with playable audio responses.
+- Session-based conversation memory.
+
+### 🎯 Career Guidance
+- Personalized career roadmaps.
+- Role-based recommendations for Software Development, Java, Python, Full Stack, AI/ML, and Data Analytics.
+- Project recommendations and skill improvement suggestions.
+- Placement-related FAQ retrieval.
+
+### 💼 Placement Management
+- Student and placement drive management.
+- Student eligibility matching based on placement criteria.
+- CSV-based student data import.
+- Placement drive and eligibility tracking.
+
+### 🧠 AI Mock Interviews
+- Interactive mock interview sessions.
+- One-question-at-a-time interview flow.
+- Technical knowledge, communication, and answer-quality scoring.
+- Personalized feedback and improvement suggestions.
+
+### 📞 Voice Calling & Campaign Management
+- Twilio-based inbound and outbound calling integration.
+- Consent-based placement notifications.
+- Automated campaign creation and management.
+- Call history, transcripts, and status tracking.
+- Retry handling and concurrency management.
+
+### 📊 Interactive Admin Dashboard
+- Overview dashboard with key statistics.
+- Student and placement management.
+- Voice assistant interface.
+- Mock interview management.
+- Campaign monitoring and analytics.
+- Call logs and system health monitoring.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Python, FastAPI |
+| Database | SQLAlchemy, SQLite |
+| AI Integration | Google Gemini API |
+| Speech Recognition | Sarvam AI STT |
+| Speech Generation | Sarvam AI TTS |
+| Telephony | Twilio Programmable Voice |
+| Background Processing | Celery, Redis (optional) |
+| Testing | Pytest |
+| Load Testing | Locust |
+| Deployment | Render, Vercel |
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                 STUDENT
+                    |
+                    v
+          React Admin Dashboard
+                    |
+                    v
+              FastAPI Backend
+                    |
+          +---------+----------+
+          |         |          |
+          v         v          v
+       Gemini    Database   Twilio
+          |      SQLite/       |
+          |     PostgreSQL     |
+          v                    |
+    Career Guidance             |
+    & AI Responses              |
+          |                    |
+          +---------+----------+
+                    |
+                    v
+              Sarvam AI
+             STT / TTS
+                    |
+                    v
+           Voice Interaction
+```
+
+---
+
+## 📂 Project Structure
+
+```text
+Career-Connect-AI/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── database/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── voice/
+│   │   └── workers/
+│   ├── tests/
+│   ├── Dockerfile
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── services/
+│   └── package.json
+│
+├── data/
+│   ├── faqs.json
+│   ├── placements.json
+│   └── students.csv
+│
+├── docs/
+├── load_testing/
+├── .env.example
+├── render.yaml
+└── README.md
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js and npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Priyaa916/Career-Connect-AI.git
+cd Career-Connect-AI
+```
+
+### 2. Configure Environment Variables
+
+Create a `.env` file in the project root using the example file:
+
 ```powershell
-cd C:\Users\HP\.gemini\antigravity\scratch\CareerConnect-AI
 Copy-Item .env.example .env
 ```
-Edit `.env` and optionally set your Google Gemini and Sarvam AI API keys:
-```dotenv
-GEMINI_API_KEY=your_google_gemini_api_key_here
+
+Add your API credentials to `.env` as required:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=gemini-2.5-flash
 
-SARVAM_API_KEY=your_sarvam_api_subscription_key_here
+SARVAM_API_KEY=your_sarvam_api_key
 SARVAM_STT_MODEL=saaras:v4
 SARVAM_TTS_MODEL=bulbul:v3
-SARVAM_TTS_SPEAKER_EN=kavya
-SARVAM_TTS_SPEAKER_HI=shubh
 
 TWILIO_ACCOUNT_SID=your_twilio_account_sid
 TWILIO_AUTH_TOKEN=your_twilio_auth_token
-TWILIO_PHONE_NUMBER=+1XXXXXXXXXX
-TWILIO_VALIDATE_WEBHOOKS=true
-PUBLIC_BASE_URL=https://your-ngrok-domain.ngrok-free.app
+TWILIO_PHONE_NUMBER=your_twilio_phone_number
+
+PUBLIC_BASE_URL=your_public_backend_url
 ```
 
-### Local Twilio Webhook Testing with ngrok (Phase 4)
-1. Start the FastAPI server on port `8000`.
-2. Start an HTTPS tunnel: `ngrok http 8000`
-3. Set `PUBLIC_BASE_URL` in `.env` to the `https://...ngrok-free.app` URL and restart FastAPI.
-4. In the Twilio Console, configure your phone number's **Voice Webhook (A Call Comes In)** as `HTTP POST` to `https://<your-ngrok-domain>/api/v1/twilio/inbound`.
-> If `GEMINI_API_KEY` is omitted, CareerConnect AI gracefully falls back to deterministic database-grounded guidance, FAQ answers, and rubric-based mock interview scoring without crashing. Never expose `.env` or API keys in frontend code or version control.
+Configure additional variables from `.env.example` when required.
 
-### 2. Install Backend Dependencies
+**Important:** Never commit your `.env` file or expose API credentials publicly.
+
+### 3. Run the Backend
+
+Open a terminal:
+
 ```powershell
-cd C:\Users\HP\.gemini\antigravity\scratch\CareerConnect-AI\backend
+cd backend
+
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-*(For Phase 1–2 only, the core packages + `google-genai` + `pytest` are required; Twilio and Locust are used in Phases 4 and 7.)*
 
-### 3. Seed Database & Run Backend Server
+.\.venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
+```
+
+Start the backend:
+
 ```powershell
-cd C:\Users\HP\.gemini\antigravity\scratch\CareerConnect-AI\backend
-
-# Optional manual seed (also runs automatically on FastAPI startup)
-.\.venv\Scripts\python.exe -m app.database.seed
-
-# Start FastAPI server (interactive docs at http://127.0.0.1:8000/docs)
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+uvicorn app.main:app --reload
 ```
 
-# Run automated tests (30 tests, no paid API calls required)
-cd C:\Users\HP\.gemini\antigravity\scratch\CareerConnect-AI\backend
-.\.venv\Scripts\python.exe -m pytest -v
+Backend API:
 
-# Start Frontend Dashboard (http://localhost:5173)
-cd C:\Users\HP\.gemini\antigravity\scratch\CareerConnect-AI\frontend
+`http://127.0.0.1:8000`
+
+Interactive API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 4. Run the Frontend
+
+Open another terminal:
+
+```powershell
+cd frontend
+
 npm install
+
 npm run dev
 ```
 
-### 5. Documentation Index
-- [Architecture Overview](docs/architecture.md)
-- [Scaling to 10,000 Outbound / 1,000 Inbound](docs/scaling.md)
-- [Database Schema](docs/database_schema.md)
-- [Voice Pipeline](docs/voice_pipeline.md)
-- [Outbound Campaign Workflow](docs/campaign_workflow.md)
-- [Failure Handling & Fallbacks](docs/failure_handling.md)
-- [Deployment & Testing Guide](docs/deployment_and_testing.md)
-- [Locust Load Test Report](docs/load_test_report.md)
+Frontend dashboard:
+
+`http://localhost:5173`
 
 ---
 
-## Key API Endpoints (Phases 1 & 2)
+## 🧪 Testing
 
-| Group | Endpoints |
-| --- | --- |
-| **Health** | `GET /api/v1/health` |
-| **Students** | `GET /api/v1/students`, `POST /api/v1/students`, `POST /api/v1/students/import-csv`, `GET/PATCH/DELETE /api/v1/students/{student_id}`, `GET /api/v1/students/{student_id}/eligible-placements` |
-| **Placements** | `GET /api/v1/placements`, `POST /api/v1/placements`, `GET/PATCH/DELETE /api/v1/placements/{drive_id}`, `GET /api/v1/placements/{drive_id}/eligible-students` |
-| **Career Guidance** | `GET /api/v1/career-guidance/roadmaps`, `POST /api/v1/career-guidance/ask`, `DELETE /api/v1/career-guidance/sessions/{session_id}` |
-| **FAQs** | `GET /api/v1/faqs`, `POST /api/v1/faqs/query` |
-| **Mock Interviews** | `GET /api/v1/mock-interviews`, `POST /api/v1/mock-interviews/start`, `POST /api/v1/mock-interviews/{session_id}/answer`, `GET /api/v1/mock-interviews/{session_id}`, `POST /api/v1/mock-interviews/{session_id}/end` |
-| **Voice (Sarvam AI)** | `GET /api/v1/voice/health`, `POST /api/v1/voice/stt`, `POST /api/v1/voice/tts`, `POST /api/v1/voice/converse`, `GET /api/v1/voice/audio/{audio_id}` |
-| **Twilio Voice** | `GET /api/v1/twilio/health`, `POST /api/v1/twilio/outbound/call`, `POST /api/v1/twilio/outbound/twiml/{call_id}`, `POST /api/v1/twilio/inbound`, `POST /api/v1/twilio/turn/{call_id}`, `POST /api/v1/twilio/silence/{call_id}`, `POST /api/v1/twilio/status`, `GET /api/v1/twilio/calls`, `WS /api/v1/twilio/media-stream/{call_id}` |
-| **Call History** | `GET /api/v1/calls`, `GET /api/v1/calls/summary`, `GET /api/v1/calls/{call_id}`, `GET /api/v1/calls/{call_id}/transcript`, `GET /api/v1/calls/{call_id}/retries` |
-| **Outbound Campaigns** | `GET /api/v1/campaigns/worker-health`, `POST /api/v1/campaigns/preview-eligible`, `POST /api/v1/campaigns`, `POST /api/v1/campaigns/upload-csv`, `GET /api/v1/campaigns`, `GET /api/v1/campaigns/{campaign_id}`, `GET /api/v1/campaigns/{campaign_id}/stats`, `GET /api/v1/campaigns/{campaign_id}/retries`, `POST /api/v1/campaigns/{campaign_id}/{start,pause,resume,cancel}` |
-#   C a r e e r - C o n n e c t - A I  
- 
+The backend includes automated tests covering the major application components.
+
+Run the tests:
+
+```powershell
+cd backend
+
+pytest -v
+```
+
+The project currently includes **30 automated backend tests**.
+
+Load testing is available through the Locust suite in `load_testing/`.
+
+---
+
+## 📚 Documentation
+
+Detailed technical documentation is available in the `docs/` directory:
+
+- Architecture Overview
+- Database Schema
+- Voice Pipeline
+- Outbound Campaign Workflow
+- Failure Handling and Recovery
+- Deployment and Testing
+- Load Testing Report
+- Scalability
+
+---
+
+## 🔐 Demonstration Data Notice
+
+The included student records and placement drives are fictional demonstration data. They are provided for testing and demonstration purposes only and do not represent actual student records or placement opportunities.
+
+---
+
+## 👩‍💻 Developer
+
+**Priya Malik**
+
+B.Tech – Computer Science & Engineering (Artificial Intelligence)
+
+Meerut Institute of Engineering & Technology
+
+GitHub: [@Priyaa916](https://github.com/Priyaa916)
+
+---
+
+### CareerConnect AI
+*Connecting students with better career opportunities through AI.*
