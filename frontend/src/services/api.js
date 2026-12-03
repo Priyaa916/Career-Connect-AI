@@ -1,9 +1,9 @@
 import axios from "axios";
 
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1"
+  import.meta.env.VITE_API_BASE_URL ||
+  "https://careerconnect-ai-backend.onrender.com/api/v1"
 ).replace(/\/+$/, "");
-
 export const API_ORIGIN = API_BASE_URL.replace(/\/api\/v1$/, "");
 
 const ADMIN_API_KEY = (import.meta.env.VITE_ADMIN_API_KEY || "").trim();
