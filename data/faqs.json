@@ -1,0 +1,58 @@
+[
+  {
+    "id": "faq-01",
+    "category": "placement_registration",
+    "keywords": ["register", "registration", "apply", "application", "portal", "enroll", "signup", "form"],
+    "question": "How do engineering students register for campus placement drives?",
+    "answer_en": "Eligible students must verify their CGPA, branch, and backlog status on the placement portal and submit their registration before the company's application_deadline stored in the placement database.",
+    "answer_hi": "Eligible students ko placement portal par apna CGPA, branch aur backlog status verify karke company ke application_deadline se pehle registration submit karna hota hai."
+  },
+  {
+    "id": "faq-02",
+    "category": "eligibility_criteria",
+    "keywords": ["eligibility", "eligible", "cgpa", "backlog", "backlogs", "branch", "cutoff", "criteria"],
+    "question": "How is my eligibility for a campus placement drive checked?",
+    "answer_en": "Eligibility is determined strictly by each drive's minimum CGPA, maximum allowed active backlogs, and eligible engineering branches stored in the placement database.",
+    "answer_hi": "Aapki eligibility placement database mein darj har drive ke minimum CGPA, maximum allowed active backlogs aur eligible branches ke aadhar par tay hoti hai."
+  },
+  {
+    "id": "faq-03",
+    "category": "interview_preparation",
+    "keywords": ["interview", "prepare", "preparation", "mock", "dsa", "java", "python", "sql", "dbms", "oop", "hr", "technical"],
+    "question": "How should I prepare for technical and HR placement interviews?",
+    "answer_en": "Practise core DSA problems (arrays, strings, trees, hashing), revise OOP, DBMS, SQL, and your primary language (Java/Python/C++), review your project architecture, and take one-on-one mock interviews on CareerConnect AI.",
+    "answer_hi": "Technical interview ke liye DSA (arrays, strings, trees, hashing), OOP, DBMS, SQL aur apni core language (Java/Python/C++) revise karein, projects par focus karein, aur CareerConnect AI par mock interview practice karein."
+  },
+  {
+    "id": "faq-04",
+    "category": "assessment_schedules",
+    "keywords": ["assessment", "schedule", "test", "exam", "coding test", "date", "dates", "deadline", "upcoming", "aptitude"],
+    "question": "Where can I check upcoming coding assessment and interview schedules?",
+    "answer_en": "Assessment dates, application deadlines, and interview dates are tracked per company drive in the placement database. Always check the official drive schedule before preparing for that company.",
+    "answer_hi": "Har company drive ki application deadline, coding assessment date aur interview date placement database mein darj hoti hai. Tayaari ke liye official drive schedule zaroor dekhein."
+  },
+  {
+    "id": "faq-05",
+    "category": "resume_submission",
+    "keywords": ["resume", "cv", "pdf", "submit", "submission", "format", "project", "projects", "one page"],
+    "question": "What are the resume submission guidelines for campus placements?",
+    "answer_en": "Submit a clean one-page PDF resume using your verified student details, highlight 2-3 quantified technical projects aligned with your target role, and list only skills you can defend in technical interviews.",
+    "answer_hi": "Campus placements ke liye ek page ka saaf PDF resume submit karein, jisme verified details, target role se jude 2-3 measurable projects aur wohi skills hon jinhe aap interview mein explain kar sakein."
+  },
+  {
+    "id": "faq-06",
+    "category": "placement_policies",
+    "keywords": ["policy", "policies", "rules", "offer", "dream", "multiple offers", "attendance", "consent", "privacy"],
+    "question": "What are the key campus placement policies and call consent rules?",
+    "answer_en": "Students must maintain accurate academic records, attend registered assessments on time, and follow single/dream-offer campus rules. Automated placement reminder calls are sent only to students with call_consent enabled.",
+    "answer_hi": "Students ko sahi academic details rakhni hoti hain aur registered assessments mein samay par shamil hona zaroori hai. Automated placement reminder calls sirf unhi students ko ki jaati hain jinhone call_consent enable kiya ho."
+  },
+  {
+    "id": "faq-07",
+    "category": "career_guidance",
+    "keywords": ["roadmap", "career", "java", "python", "full stack", "ai", "ml", "data analytics", "skills"],
+    "question": "Which technical skills are most valuable for Java, Full-Stack, AI/ML, and Data Analytics roles?",
+    "answer_en": "Java roles emphasize Core Java, OOP, Spring Boot, SQL, and DSA. Full-Stack focuses on React, TypeScript, Node.js or FastAPI, and databases. AI/ML requires Python, statistics, scikit-learn/PyTorch, and APIs, while Data Analytics focuses on SQL, Python/Pandas, Excel, and BI tools.",
+    "answer_hi": "Java roles ke liye Core Java, OOP, Spring Boot, SQL aur DSA zaroori hain. Full-Stack ke liye React, JavaScript/TypeScript aur backend APIs seekhein. AI/ML ke liye Python aur ML frameworks, aur Data Analytics ke liye SQL, Pandas aur Power BI par dhyan dein."
+  }
+]

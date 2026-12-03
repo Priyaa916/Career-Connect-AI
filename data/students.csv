@@ -1,0 +1,33 @@
+student_id,full_name,phone_number,email,branch,graduation_year,cgpa,backlog_count,has_active_backlog,technical_skills,preferred_job_role,placement_prep_status,preferred_language,call_consent,is_demo_data
+CC2027001,Aarav Sharma,+919000000101,aarav.sharma@demo.careerconnect.edu,CSE,2027,8.74,0,false,Java|Spring Boot|SQL|DSA|REST APIs,Java Developer,Ready,English,true,true
+CC2027002,Ananya Verma,+919000000102,ananya.verma@demo.careerconnect.edu,CSE,2027,9.12,0,false,Python|Machine Learning|TensorFlow|SQL|DSA,AI/ML Engineer,Ready,English,true,true
+CC2027003,Rohan Kulkarni,+919000000103,rohan.kulkarni@demo.careerconnect.edu,IT,2027,8.15,0,false,JavaScript|React|Node.js|MongoDB|TypeScript,Full-Stack Developer,Ready,Hinglish,true,true
+CC2027004,Priya Nair,+919000000104,priya.nair@demo.careerconnect.edu,ECE,2027,8.42,0,false,C++|Python|Embedded C|SQL|DSA,Software Engineer,In Progress,English,true,true
+CC2027005,Vikram Singh,+919000000105,vikram.singh@demo.careerconnect.edu,CSE,2027,7.65,0,false,Java|MySQL|OOP|HTML|CSS,Java Developer,In Progress,Hindi,true,true
+CC2027006,Sneha Patel,+919000000106,sneha.patel@demo.careerconnect.edu,IT,2027,8.88,0,false,Python|Pandas|Power BI|SQL|Excel,Data Analyst,Ready,English,true,true
+CC2027007,Aditya Joshi,+919000000107,aditya.joshi@demo.careerconnect.edu,CSE,2027,6.85,1,true,C++|DSA|DBMS|Git,Software Engineer,Needs Support,Hinglish,true,true
+CC2027008,Kavya Reddy,+919000000108,kavya.reddy@demo.careerconnect.edu,ECE,2027,7.92,0,false,Python|SQL|Linux|Networking|OOP,Backend Developer,In Progress,English,true,true
+CC2027009,Manish Tiwari,+919000000109,manish.tiwari@demo.careerconnect.edu,MECH,2027,7.40,0,false,Python|SQL|CAD|Data Analytics,Data Analyst,In Progress,Hindi,true,true
+CC2027010,Ishita Gupta,+919000000110,ishita.gupta@demo.careerconnect.edu,CSE,2027,9.34,0,false,Python|PyTorch|FastAPI|Docker|DSA,AI/ML Engineer,Ready,English,true,true
+CC2027011,Siddharth Rao,+919000000111,siddharth.rao@demo.careerconnect.edu,IT,2027,7.78,0,false,Java|Spring Boot|Microservices|PostgreSQL,Java Developer,In Progress,Hinglish,true,true
+CC2027012,Neha Mishra,+919000000112,neha.mishra@demo.careerconnect.edu,CSE,2027,8.05,0,false,React|JavaScript|CSS|Python|SQL,Full-Stack Developer,Ready,Hindi,true,true
+CC2027013,Arjun Malhotra,+919000000113,arjun.malhotra@demo.careerconnect.edu,EEE,2027,7.25,0,false,C|Python|SQL|MATLAB|DSA,Software Engineer,Needs Support,Hinglish,false,true
+CC2027014,Divya Krishnan,+919000000114,divya.krishnan@demo.careerconnect.edu,CSE,2027,8.61,0,false,Java|DSA|System Design|MySQL|AWS,Software Engineer,Ready,English,true,true
+CC2027015,Karan Deshmukh,+919000000115,karan.deshmukh@demo.careerconnect.edu,IT,2027,6.45,2,true,HTML|CSS|JavaScript|SQL,Full-Stack Developer,Needs Support,Hindi,true,true
+CC2027016,Pooja Yadav,+919000000116,pooja.yadav@demo.careerconnect.edu,CSE,2027,8.29,0,false,Python|SQL|Tableau|Statistics|Pandas,Data Analyst,Ready,Hindi,true,true
+CC2027017,Nikhil Bansal,+919000000117,nikhil.bansal@demo.careerconnect.edu,ECE,2027,7.55,0,false,C++|Java|OOP|DBMS|DSA,Software Engineer,In Progress,Hinglish,true,true
+CC2027018,Meera Iyer,+919000000118,meera.iyer@demo.careerconnect.edu,CSE,2027,8.95,0,false,Python|Scikit-Learn|NLP|FastAPI|SQL,AI/ML Engineer,Ready,English,true,true
+CC2027019,Rahul Chawla,+919000000119,rahul.chawla@demo.careerconnect.edu,IT,2027,7.10,0,false,Java|OOP|SQL|Git,Java Developer,Needs Support,Hinglish,true,true
+CC2027020,Tanvi Saxena,+919000000120,tanvi.saxena@demo.careerconnect.edu,CSE,2027,8.48,0,false,TypeScript|React|Next.js|Node.js|PostgreSQL,Full-Stack Developer,Ready,English,true,true
+CC2027021,Harsh Vardhan,+919000000121,harsh.vardhan@demo.careerconnect.edu,EEE,2027,7.82,0,false,Python|SQL|Docker|Linux|REST APIs,Backend Developer,In Progress,Hindi,true,true
+CC2027022,Riya Chatterjee,+919000000122,riya.chatterjee@demo.careerconnect.edu,CSE,2027,9.02,0,false,Java|Spring Boot|Kafka|DSA|Redis,Java Developer,Placed,English,false,true
+CC2027023,Deepak Kumar,+919000000123,deepak.kumar@demo.careerconnect.edu,MECH,2027,6.90,1,true,Python|Excel|SQL,Data Analyst,Needs Support,Hindi,true,true
+CC2027024,Shreya Agarwal,+919000000124,shreya.agarwal@demo.careerconnect.edu,IT,2027,8.37,0,false,Python|Pandas|SQL|Spark|Airflow,Data Analyst,Ready,Hinglish,true,true
+CC2027025,Varun Menon,+919000000125,varun.menon@demo.careerconnect.edu,ECE,2027,8.11,0,false,C++|Python|RTOS|Git|DSA,Software Engineer,In Progress,English,true,true
+CC2027026,Nandini Bose,+919000000126,nandini.bose@demo.careerconnect.edu,CSE,2027,7.94,0,false,React|Node.js|Express|MongoDB|DSA,Full-Stack Developer,In Progress,English,true,true
+CC2027027,Saurabh Pandey,+919000000127,saurabh.pandey@demo.careerconnect.edu,IT,2027,7.48,0,false,Java|SQL|DBMS|Spring Boot,Java Developer,In Progress,Hindi,true,true
+CC2027028,Aishwarya Pillai,+919000000128,aishwarya.pillai@demo.careerconnect.edu,CSE,2027,8.76,0,false,Python|Deep Learning|LLMs|FastAPI|SQL,AI/ML Engineer,Ready,English,true,true
+CC2027029,Yashwant Rathore,+919000000129,yashwant.rathore@demo.careerconnect.edu,EEE,2027,6.72,0,false,C++|OOP|SQL|HTML,Software Engineer,Needs Support,Hindi,false,true
+CC2027030,Kriti Sengupta,+919000000130,kriti.sengupta@demo.careerconnect.edu,CSE,2027,8.53,0,false,Java|Python|DSA|DBMS|System Design,Software Engineer,Ready,Hinglish,true,true
+CC2027031,Pranav Gokhale,+919000000131,pranav.gokhale@demo.careerconnect.edu,IT,2026,7.89,0,false,Python|Django|PostgreSQL|Docker|REST APIs,Backend Developer,Ready,English,true,true
+CC2027032,Simran Kaur,+919000000132,simran.kaur@demo.careerconnect.edu,CSE,2027,8.22,0,false,React|TypeScript|Tailwind CSS|Java|SQL,Full-Stack Developer,In Progress,Hinglish,true,true
