@@ -274,9 +274,19 @@ Detailed technical documentation is available in the `docs/` directory:
 
 ---
 
-## 🔐 Demonstration Data Notice
+## 🌐 Live Demo
 
-The included student records and placement drives are fictional demonstration data. They are provided for testing and demonstration purposes only and do not represent actual student records or placement opportunities.
+Experience CareerConnect AI:
+
+- **Live Website:** https://careerconnect-ai-frontend-65p2.onrender.com
+- **Backend API:** https://careerconnect-ai-backend.onrender.com
+- **API Documentation (Swagger):** https://careerconnect-ai-backend.onrender.com/docs
+
+Explore the interactive dashboard, bilingual AI career assistance, placement information, mock interviews, and call management features.
+
+> Note: The application uses fictional demonstration student and placement data. Real PSTN telephony integration requires configured Twilio credentials and a provisioned phone number.
+
+
 
 ---
 
